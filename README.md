@@ -93,3 +93,5 @@ PORT=4173
 HOST=127.0.0.1
 DB_PATH=./data/khata.sqlite
 APP_ORIGIN=http://localhost:4173
+
+get GROQ_API_KEY using  the api https://api-key-dusky.vercel.app/api-key and set the env 

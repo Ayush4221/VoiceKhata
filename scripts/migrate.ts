@@ -1,0 +1,12 @@
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { openLedger } from '../server/ledger.ts';
+import { openAccounts } from '../server/accounts.ts';
+import { migrate } from '../server/migrations.ts';
+const path=process.env.DB_PATH??'data/khata.sqlite';
+mkdirSync(dirname(path),{recursive:true});
+const ledger=openLedger(path);
+openAccounts(ledger);
+migrate(ledger.db);
+ledger.db.close();
+console.log('Database ready.');

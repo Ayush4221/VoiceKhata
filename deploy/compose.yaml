@@ -1,0 +1,31 @@
+services:
+  ledger:
+    build:
+      context: ..
+    env_file:
+      - ../.env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4173
+      DB_PATH: /data/khata.sqlite
+      TRUST_PROXY: 1
+    volumes:
+      - ledger:/data
+    restart: unless-stopped
+  proxy:
+    image: caddy:2
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?Set PUBLIC_HOST to the public hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls:/data
+      - proxy_config:/config
+    restart: unless-stopped
+volumes:
+  ledger:
+  tls:
+  proxy_config:

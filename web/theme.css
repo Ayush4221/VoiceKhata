@@ -1,0 +1,32 @@
+/* Hallmark · v2.0.0 · custom evergreen register · shape: app screen · signature: record and review beside the balance */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: consistency; forms and all three menus share the same control scale. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tw-animate-css";
+@import "./styles.css" layer(components);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-card: var(--sheet);
+  --color-card-foreground: var(--ink);
+  --color-primary: var(--action);
+  --color-primary-foreground: var(--sheet);
+  --color-secondary: var(--soft);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--neutral);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--soft);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--negative);
+  --color-popover: var(--sheet);
+  --color-popover-foreground: var(--ink);
+  --color-border: var(--rule);
+  --color-input: var(--field-edge);
+  --color-ring: var(--focus);
+  --radius-md: var(--radius);
+  --radius-lg: var(--panel-radius);
+}
